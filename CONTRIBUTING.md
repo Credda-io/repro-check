@@ -84,7 +84,7 @@ backtracks catastrophically here is a denial of service, not a slow path -- see
 
 Comments explain *why*, not *what*. Where a decision could reasonably have gone
 the other way, the code says which way it went and what the alternative would
-have cost. That is the house style across Credda's repositories and it is the
+have cost. That is the house style across the Achilles repositories and it is the
 main thing reviewers will ask you for.
 
 ## Licence
