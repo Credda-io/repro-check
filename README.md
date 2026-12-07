@@ -5,6 +5,12 @@
 
 **Does this bug report contain enough to reproduce it?**
 
+- **Status:** Live. Public. Published to npm as `@credda/repro-check`. Default branch `main`.
+- **How to run:** `npx @credda/repro-check issue.md`. See [Use](#use).
+- **How to test:** `npm ci`, then `npm run check` (typecheck and tests). See [Development](#development).
+- **Owner:** Engineering: Martin Muskov
+- **Links:** [Confluence home](https://credda.atlassian.net/wiki/spaces/credda/overview), [Jira Engineering board](https://credda.atlassian.net/jira/software/projects/EN/boards)
+
 Most bug reports cannot be reproduced from what they contain. The snippet calls
 a function it never defines, the version is missing, the reporter says what
 *should* have happened and never says what *did*. A maintainer finds this out
@@ -57,10 +63,11 @@ three days later.
 
 ## What it has to do with Credda
 
-[Credda](https://credda.io) takes a bug report or security vulnerability a
-customer has labelled, reproduces the failure, diagnoses the cause, writes the
-patch, proves it with a test that fails before and passes after, and hands back
-a diff. It runs in your own CI. Whether that diff becomes a
+[Credda](https://credda.io) is Cybersecurity and Quality Assurance for the
+Agentic Era. Given a bug report or security vulnerability a customer has
+labelled, it reproduces the failure and diagnoses the cause. Writing the patch,
+proving it with a test that fails before and passes after, and handing back a
+diff is the goal; it is not measured yet on real code. It runs in your own CI. Whether that diff becomes a
 pull request depends on which mechanism delivered it, and the two answer
 differently: the **GitHub App** path opens one with no flag and no switch, for a
 run that reaches `READY_FOR_REVIEW` with a proven verdict; the **GitHub Action**
