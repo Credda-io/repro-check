@@ -30,6 +30,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { checkIssue } from '../src/index.ts';
+import { stripComments } from '../src/signals.ts';
 
 const source = readFileSync(new URL('../src/signals.ts', import.meta.url), 'utf8');
 
@@ -149,7 +150,7 @@ for (const literal of literalsOf('PLACEHOLDERS')) {
 
     /* `isEffectivelyEmpty` flattens the body before matching, so the sample is
      * flattened here the same way rather than matched raw. */
-    const flat = sample.replace(/<!--[\s\S]*?-->/g, '').trim().replace(/[*_`>#\-\s]+/g, ' ').trim();
+    const flat = stripComments(sample).trim().replace(/[*_`>#\-\s]+/g, ' ').trim();
     assert.ok(compile(literal).test(flat), `${literal} does not match its own sample`);
 
     /* No OTHER entry may claim it: the list is read with `.some()` and has no
@@ -210,3 +211,8 @@ for (const [index, literal] of literalsOf('VERSION_PATTERNS').entries()) {
     assert.ok(!categories(reportWithVersion(sample)).includes('no-version'));
   });
 }
+
+test('comments are stripped until none is left, so a nested one cannot rebuild itself', () => {
+  assert.equal(stripComments('<!<!---->-- hidden -->text'), 'text');
+  assert.equal(stripComments('a<!-- x -->b'), 'ab');
+});

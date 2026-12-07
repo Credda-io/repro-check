@@ -208,13 +208,26 @@ function outermostArguments(text: string): string | null {
 }
 
 /**
+ * HTML comments removed until none is left. One pass is not enough: removing
+ * `<!---->` from `<!<!---->-- x -->` leaves a new `<!-- x -->` behind.
+ */
+export function stripComments(text: string): string {
+  let out = text;
+  for (;;) {
+    const next = out.replace(/<!--[\s\S]*?-->/g, '');
+    if (next === out) return out;
+    out = next;
+  }
+}
+
+/**
  * Whether a section body says anything.
  *
  * HTML comments are template instructions, not content, and the placeholder
  * list is the text a template puts there for the reporter to overwrite.
  */
 export function isEffectivelyEmpty(body: string): boolean {
-  const withoutComments = body.replace(/<!--[\s\S]*?-->/g, '').trim();
+  const withoutComments = stripComments(body).trim();
   if (withoutComments.length === 0) return true;
   const flat = withoutComments.replace(/[*_`>#\-\s]+/g, ' ').trim();
   if (flat.length === 0) return true;
