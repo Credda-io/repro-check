@@ -19,7 +19,7 @@
   "bugs": {
     "url": "https://github.com/achilleshq/repro-check/issues"
   },
-  "author": "Credda (https://credda.io)",
+  "author": "Credda, Inc. (https://achilleshq.ai)",
   "type": "module",
   "engines": {
     "node": ">=20.6.0"

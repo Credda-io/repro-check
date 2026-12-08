@@ -4,7 +4,7 @@
 [![zero dependencies](https://img.shields.io/badge/dependencies-none-informational)](package.json)
 
 **Does this bug report contain enough to reproduce it?** A heuristic linter for
-bug reports, maintained by [Achilles](https://credda.io).
+bug reports, maintained by [Achilles](https://achilleshq.ai).
 
 - **Status:** Pre-release (`0.1.0`, pre-1.0). Open source. Published to npm as `@credda/repro-check`; the package keeps its `@credda` scope for compatibility. Default branch `main`.
 - **How to run:** `npx @credda/repro-check issue.md`. See [Use](#use).
@@ -64,7 +64,7 @@ three days later.
 
 ## How it fits Achilles
 
-[Achilles](https://credda.io) is Code Security and Quality for the Agentic Era.
+[Achilles](https://achilleshq.ai) is Code Security and Quality for the Agentic Era.
 Given a bug report or a security vulnerability, its engine works to reproduce
 the failure and diagnose the cause. Achilles is pre-release and is
 being built with early teams.

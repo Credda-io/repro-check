@@ -19,7 +19,7 @@ If you would rather not use GitHub, email
 [security@credda.io](mailto:security@credda.io?subject=Security%20disclosure).
 It is a small internal group, not a personal mailbox, and it is the address
 published at
-[credda.io/.well-known/security.txt](https://credda.io/.well-known/security.txt)
+[achilleshq.ai/.well-known/security.txt](https://achilleshq.ai/.well-known/security.txt)
 under RFC 9116 — so you can confirm it against a served artifact rather than
 trusting a file in a repository.
 
