@@ -4,7 +4,7 @@ contact_links:
     url: https://github.com/achilleshq/repro-check/security/advisories/new
     about: Do not open a public issue for something exploitable. See SECURITY.md.
   - name: What Achilles is
-    url: https://credda.io
+    url: https://achilleshq.ai
     about: >
       This package finds what a bug report is missing. Achilles, which is
       pre-release, works on the other half: reproducing the reports that do
