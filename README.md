@@ -470,7 +470,7 @@ clear.
 Report vulnerabilities privately, as [SECURITY.md](SECURITY.md) describes. This
 tool reads public, attacker-chosen text in a CI job, and that is worth being
 precise about. The org-wide policy is
-[`Credda-io/.github/SECURITY.md`](https://github.com/Credda-io/.github/blob/main/SECURITY.md).
+[`achilleshq/.github/SECURITY.md`](https://github.com/achilleshq/.github/blob/main/SECURITY.md).
 
 ## Licence
 

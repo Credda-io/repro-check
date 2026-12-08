@@ -32,7 +32,7 @@ find it out after the work.
 
 The full org-wide policy — scope, safe harbor, and how we handle a report about
 ourselves — is
-[`Credda-io/.github/SECURITY.md`](https://github.com/Credda-io/.github/blob/main/SECURITY.md).
+[`achilleshq/.github/SECURITY.md`](https://github.com/achilleshq/.github/blob/main/SECURITY.md).
 
 ## What this package is, and therefore what its attack surface is
 
