@@ -3,11 +3,12 @@
 [![Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-informational)](LICENSE)
 [![zero dependencies](https://img.shields.io/badge/dependencies-none-informational)](package.json)
 
-**Does this bug report contain enough to reproduce it?**
+**Does this bug report contain enough to reproduce it?** A heuristic linter for
+bug reports, maintained by [Achilles](https://credda.io).
 
-- **Status:** Live. Public. Published to npm as `@credda/repro-check`. Default branch `main`.
+- **Status:** Pre-release (`0.1.0`, pre-1.0). Open source. Published to npm as `@credda/repro-check`; the package keeps its `@credda` scope for compatibility. Default branch `main`.
 - **How to run:** `npx @credda/repro-check issue.md`. See [Use](#use).
-- **How to test:** `npm ci`, then `npm run check` (typecheck and tests). See [Development](#development).
+- **How to test:** `npm ci`, then `npm run check` (typecheck and tests). See [Quick start for contributors](#quick-start-for-contributors).
 - **Owner:** Engineering: Martin Muskov
 - **Links:** [Confluence home](https://credda.atlassian.net/wiki/spaces/credda/overview), [Jira Engineering board](https://credda.atlassian.net/jira/software/projects/EN/boards)
 
@@ -61,39 +62,47 @@ contains a version number, closes its code blocks, and defines the function its
 snippet calls does not, and a maintainer should not be finding those out by hand
 three days later.
 
-## What it has to do with Credda
+## How it fits Achilles
 
-[Credda](https://credda.io) is Cybersecurity and Quality Assurance for the
-Agentic Era. Given a bug report or security vulnerability a customer has
-labelled, it reproduces the failure and diagnoses the cause. Writing the patch,
-proving it with a test that fails before and passes after, and handing back a
-diff is the goal; it is not measured yet on real code. It runs in your own CI. Whether that diff becomes a
-pull request depends on which mechanism delivered it, and the two answer
-differently: the **GitHub App** path opens one with no flag and no switch, for a
-run that reaches `READY_FOR_REVIEW` with a proven verdict; the **GitHub Action**
-opens none unless you set its `open-pull-request` input, which defaults to
-`false`, **and** add `contents: write` and `pull-requests: write` to your own
-workflow's `permissions:` block, which a default install does not grant. Turning
-the input on without both scopes fails at that step rather than opening
-anything. This sentence continued, until 2026-09-20, "and that input is
-declared on no version a caller can reach: it is absent from `action.yml` at
-the `v1` tag and on the action's default branch alike". That was true when
-written; the tag moved on 2026-09-04 and `git show v1:action.yml` now declares
-`open-pull-request` with `default: 'false'`, so it is reachable at `@v1` and on
-the default branch alike. How often a
-run reaches a proven fix at all has not been measured. It proposes and never
-merges.
+[Achilles](https://credda.io) is Code Security and Quality for the Agentic Era.
+Given a bug report or a security vulnerability, its engine works to reproduce
+the failure and diagnose the cause. Achilles is pre-release and is
+being built with early teams.
 
 `repro-check` works on the report that arrives before any of that can start. A
 report with no version, no observed value and a snippet that calls an undefined
 function cannot be reproduced by a person or by anything else, and the honest
 response is to say what is missing rather than to spend a sandbox finding out.
 This package is that response, extracted so it is useful on its own to
-maintainers who will never run Credda at all.
+maintainers who will never use Achilles at all.
 
-Contributions: [CONTRIBUTING.md](CONTRIBUTING.md). Vulnerabilities:
-[SECURITY.md](SECURITY.md), privately -- it reads public, attacker-chosen text
-in a CI job, and that is worth being precise about.
+## Quick start for contributors
+
+```console
+npm ci           # install the dev dependencies from the lockfile
+npm run check    # typecheck, then the tests
+npm run build    # compile to dist/
+```
+
+The tests need Node 22.6 or newer. The published package needs Node 20.6 or
+newer. [Development notes](#development-notes) explains the difference.
+
+## Repository layout
+
+```text
+src/
+  index.ts        checkIssue, exitCodeFor and the library surface
+  checks.ts       the ten checks, one per gap category
+  signals.ts      the facts the checks read: versions, errors, placeholders
+  markdown.ts     a small reader for issue Markdown: code blocks, headings, sections
+  javascript.ts   just enough JavaScript lexing for the snippet checks
+  format.ts       text, Markdown and GitHub annotation output, and the disclaimer
+  cli.ts          the command line
+  bin.ts          the installed `repro-check` executable
+  types.ts        the gap categories and result types
+test/             Node test runner suites; fixtures/ holds one issue body per shape
+scripts/          the measurement scripts behind the figures in this README
+```
 
 ## The one thing to understand first
 
@@ -439,14 +448,7 @@ Each script's docblock states what it reads and what it refuses to treat as a
 label. The corpus these figures came from is not public; the scripts are, and so
 is the shape.
 
-## Development
-
-```console
-npm install
-npm run typecheck
-npm test
-npm run build
-```
+## Development notes
 
 `npm test` is Node's own runner over the TypeScript sources with no build step,
 so it needs a Node that can strip types -- **22.6 or newer**. The script passes
@@ -457,9 +459,21 @@ Nodes that need no flag.
 *published* package needs: consumers install compiled JavaScript and have no
 TypeScript to strip.
 
-[CONTRIBUTING.md](CONTRIBUTING.md) has the three rules that are not negotiable
-and what a proposed eleventh category has to clear.
+## Contributing
+
+Issues and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) has the
+three rules that are not negotiable and what a proposed eleventh category has to
+clear.
+
+## Security
+
+Report vulnerabilities privately, as [SECURITY.md](SECURITY.md) describes. This
+tool reads public, attacker-chosen text in a CI job, and that is worth being
+precise about. The org-wide policy is
+[`Credda-io/.github/SECURITY.md`](https://github.com/Credda-io/.github/blob/main/SECURITY.md).
 
 ## Licence
 
-Apache-2.0.
+Apache-2.0. See [LICENSE](LICENSE).
+
+**Trademarks.** The code is licensed under Apache-2.0. The Achilles name and logo are trademarks of Credda, Inc. and are not covered by that licence (Apache-2.0, section 6). Forks and derived works must not use them.
